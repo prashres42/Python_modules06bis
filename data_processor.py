@@ -71,6 +71,8 @@ class LogProcesor(DataProcessor):
     def ingest(self, data: dict[str, str] | list[dict[str, str]]):
         if not self.validate(data):
             raise ValueError("Invalid log data")
+        items = data if isinstance(data, list) else [data]
+        self.store([": ".join(entry.values())for entry in items])
 
 
 def extract(processor: DataProcessor, count: int, label: str) -> None:
@@ -99,5 +101,6 @@ def main() -> None:
     numeric.ingest(numbers)
     extract(numeric, 3, "Numeric valie")
 
-if __name__== "__main__":
+
+if __name__ == "__main__":
     main()
