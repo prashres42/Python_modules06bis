@@ -26,3 +26,4 @@ if __name__ == "__main__":
     print()
     test_factory(TransformCreatureFactory())
     battle_factory(FlameFactory(), TransformCreatureFactory())
+a

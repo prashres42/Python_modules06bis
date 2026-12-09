@@ -47,3 +47,4 @@ if __name__ == "__main__":
     print()
     run("Tournament 2 (multiple)",
         [(flame, normal), (shifters, aggressive), (shifters, normal)])
+a
