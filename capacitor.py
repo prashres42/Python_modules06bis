@@ -18,4 +18,3 @@ if __name__ == "__main__":
     transform_factory(TransformCreatureFactory().create_base())
     print(" evolved")
     transform_factory(TransformCreatureFactory().create_evolved())
-a

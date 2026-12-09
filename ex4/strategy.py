@@ -19,4 +19,3 @@ class BattleStrategy(ABC):
         if not self.is_valid(creature):
             raise StrategyError(f"Invalid Creature '{creature.name}"
                                 f" for this {self.name.lower()} strategy")
-a
