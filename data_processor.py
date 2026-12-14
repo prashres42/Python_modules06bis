@@ -25,7 +25,7 @@ class DataProcessor(ABC):
         return self.lst.pop(0)
 
 
-class NumericProccessor(DataProcessor):
+class NumericProcessor(DataProcessor):
     @staticmethod
     def is_number(value: Any) -> bool:
         return isinstance(value, (int, float)) and not isinstance(value, bool)
@@ -55,7 +55,7 @@ class TextProcessor(DataProcessor):
         self.store(items)
 
 
-class LogProcesor(DataProcessor):
+class LogProcessor(DataProcessor):
     @staticmethod
     def is_log(value: Any) -> bool:
         return isinstance(value, dict) and all(
@@ -68,7 +68,7 @@ class LogProcesor(DataProcessor):
             return all(self.is_log(item) for item in data)
         return self.is_log(data)
 
-    def ingest(self, data: dict[str, str] | list[dict[str, str]]):
+    def ingest(self, data: dict[str, str] | list[dict[str, str]]) -> None:
         if not self.validate(data):
             raise ValueError("Invalid log data")
         items = data if isinstance(data, list) else [data]
@@ -87,7 +87,7 @@ def main() -> None:
     print("=== Code Nexus - Data processor ===")
     print()
     print("Testing Numeric Processor...")
-    numeric = NumericProccessor()
+    numeric = NumericProcessor()
     print(f"Trying to validate input '42': {numeric.validate(42)}")
     print(f"Trying to validate input 'hello': {numeric.validate('hello')}")
     print("Test invalid ingestion of string 'foo' without prior "
@@ -99,7 +99,26 @@ def main() -> None:
     numbers: list[int | float] = [1, 2, 3, 4, 5]
     print(f"Processing data:{numbers}")
     numeric.ingest(numbers)
-    extract(numeric, 3, "Numeric valie")
+    extract(numeric, 3, "Numeric values")
+
+    print("\nTesting Text Processor...")
+    Text = TextProcessor()
+    print(f"Trying to validate input '42': {Text.validate(42)}")
+    texts: list[str] = ["Hello", "Nexus", "World"]
+    print(f"Processing data:{texts}")
+    Text.ingest(texts)
+    extract(Text, 1, "Text values")
+
+    print("\nTesting Log Processor...")
+    Log = LogProcessor()
+    print(f"Trying to validate input 'Hello': {Log.validate(42)}")
+    Logs: list[dict[str, str]] = [
+                {"log_level": "NOTICE", "log_message": "Connection to server"},
+                {"log_level": "ERROR", "log_message": "Unathorized access!!"},
+            ]
+    print(f"Processing data:{Logs}")
+    Log.ingest(Logs)
+    extract(Log, 2, "Log entry")
 
 
 if __name__ == "__main__":

@@ -7,9 +7,9 @@ class TransformCapability(ABC):
         self.transformed = False
 
     @abstractmethod
-    def transform(self) -> None:
+    def transform(self) -> str:
         pass
 
     @abstractmethod
-    def revert(self) -> None:
+    def revert(self) -> str:
         pass

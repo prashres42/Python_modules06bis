@@ -12,11 +12,11 @@ class Shiftling(Creature, TransformCapability):
             return f"{self.name} perfroms a boosted strike!"
         return f"{self.name} attacks normally"
 
-    def transform(self):
+    def transform(self) -> str:
         self.transformed = True
         return f"{self.name} shifts into a sharper form!"
 
-    def revert(self):
+    def revert(self) -> str:
         self.transformed = False
         return f"{self.name} return to normal."
 
@@ -31,10 +31,10 @@ class Morphagon(Creature, TransformCapability):
             return f"{self.name} unleashes a devastating morph strike!"
         return f"{self.name} attacks normally"
 
-    def transform(self):
+    def transform(self) -> str:
         self.transformed = True
         return f"{self.name} morphs into a dragonic battle form!"
 
-    def revert(self):
+    def revert(self) -> str:
         self.transformed = False
         return f"{self.name} stabilizes its form."

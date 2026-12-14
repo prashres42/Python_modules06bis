@@ -17,5 +17,5 @@ class BattleStrategy(ABC):
 
     def check(self, creature: Creature) -> None:
         if not self.is_valid(creature):
-            raise StrategyError(f"Invalid Creature '{creature.name}"
+            raise StrategyError(f"Invalid Creature '{creature.name}'"
                                 f" for this {self.name.lower()} strategy")

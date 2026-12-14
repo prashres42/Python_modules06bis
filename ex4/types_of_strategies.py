@@ -1,6 +1,6 @@
 from .strategy import BattleStrategy
-from ex3.flame import Creature
-from ex3.transform import TransformCapability
+from ex3.creature import Creature
+from ex3.capability import TransformCapability
 
 
 class NormalStrategy(BattleStrategy):
@@ -14,8 +14,8 @@ class NormalStrategy(BattleStrategy):
         print(creature.attack())
 
 
-class AggresiveStrategy(BattleStrategy):
-    name = "Aggresive"
+class AggressiveStrategy(BattleStrategy):
+    name = "Aggressive"
 
     def is_valid(self, creature: Creature) -> bool:
         return isinstance(creature, TransformCapability)

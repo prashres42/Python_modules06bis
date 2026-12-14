@@ -84,7 +84,7 @@ class LogProcessor(DataProcessor):
             return all(self.is_log(item) for item in data)
         return self.is_log(data)
 
-    def ingest(self, data: dict[str, str] | list[dict[str, str]]):
+    def ingest(self, data: dict[str, str] | list[dict[str, str]]) -> None:
         if not self.validate(data):
             raise ValueError("Invalid log data")
         items = data if isinstance(data, list) else [data]
@@ -104,7 +104,7 @@ class DataStream:
     def __init__(self) -> None:
         self.processors: list[DataProcessor] = []
 
-    def register_process(self, proc: DataProcessor) -> None:
+    def register_processor(self, proc: DataProcessor) -> None:
         self.processors.append(proc)
 
     def process_stream(self, stream: list[Any]) -> None:
@@ -140,7 +140,7 @@ def main() -> None:
 
     print("Registering Numeric Processor\n")
     numeric = NumericProcessor()
-    stream.register_process(numeric)
+    stream.register_processor(numeric)
     batch: list[Any] = [
         "Hello World",
         [3.14, -2, 2.44],
@@ -158,8 +158,8 @@ def main() -> None:
     print("\nRegistering other data processors")
     text = TextProcessor()
     log = LogProcessor()
-    stream.register_process(text)
-    stream.register_process(log)
+    stream.register_processor(text)
+    stream.register_processor(log)
     print("Send the same batch again")
     stream.process_stream(batch)
     stream.print_processors_stats()

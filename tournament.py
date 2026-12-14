@@ -1,5 +1,5 @@
 from ex3 import CreatureFactory, FlameFactory, TransformCreatureFactory
-from ex4 import (AggresiveStrategy, BattleStrategy, NormalStrategy,
+from ex4 import (AggressiveStrategy, BattleStrategy, NormalStrategy,
                  StrategyError)
 
 opponent = tuple[CreatureFactory, BattleStrategy]
@@ -39,7 +39,7 @@ if __name__ == "__main__":
     flame = FlameFactory()
     shifters = TransformCreatureFactory()
     normal = NormalStrategy()
-    aggressive = AggresiveStrategy()
+    aggressive = AggressiveStrategy()
 
     run("Tournament 0 (basic)", [(flame, normal), (shifters, aggressive)])
     print()

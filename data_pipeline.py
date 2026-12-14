@@ -84,7 +84,7 @@ class LogProcessor(DataProcessor):
             return all(self.is_log(item) for item in data)
         return self.is_log(data)
 
-    def ingest(self, data: dict[str, str] | list[dict[str, str]]):
+    def ingest(self, data: dict[str, str] | list[dict[str, str]]) -> None:
         if not self.validate(data):
             raise ValueError("Invalid log data")
         items = data if isinstance(data, list) else [data]
@@ -115,7 +115,7 @@ class JSONPlugin:
     @staticmethod
     def quote(text: str) -> str:
         escaped = text.replace("\\", "\\\\").replace('"', '\\"')
-        return f'"{escaped}'
+        return f'"{escaped}"'
 
     def process_output(self, data: list[tuple[int, str]]) -> None:
         print("JSON Output:")
@@ -129,7 +129,7 @@ class DataStream:
     def __init__(self) -> None:
         self.processors: list[DataProcessor] = []
 
-    def register_process(self, proc: DataProcessor) -> None:
+    def register_processor(self, proc: DataProcessor) -> None:
         self.processors.append(proc)
 
     def process_stream(self, stream: list[Any]) -> None:
@@ -163,15 +163,15 @@ def consume(proc: DataProcessor, count: int) -> None:
 
 
 def main() -> None:
-    print("=== Code Nexus - Data Stream ===\n")
+    print("=== Code Nexus - Data Pipeline ===\n")
     print("Initialize Data stream")
     stream = DataStream()
     stream.print_processors_stats()
 
     print("Registering Processor\n")
-    stream.register_process(NumericProcessor())
-    stream.register_process(TextProcessor())
-    stream.register_process(LogProcessor())
+    stream.register_processor(NumericProcessor())
+    stream.register_processor(TextProcessor())
+    stream.register_processor(LogProcessor())
     batch: list[Any] = [
         "Hello World",
         [3.14, -2, 2.44],
@@ -201,7 +201,7 @@ def main() -> None:
             [42, 69, 67],
             "Hi World",
         ]
-    print(f"Send first batch of data on stream: {batch2}")
+    print(f"Send second batch of data on stream: {batch2}")
     stream.process_stream(batch2)
     print()
     stream.print_processors_stats()

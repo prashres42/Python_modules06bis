@@ -1,4 +1,4 @@
-from ex3.factory import CreatureFactory, FlameFactory, TransformCreatureFactory
+from ex3 import CreatureFactory, FlameFactory, TransformCreatureFactory
 
 
 def test_factory(factory: CreatureFactory) -> None:
